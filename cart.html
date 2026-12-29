@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة المشتريات | نور فون</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">نور <span>فون</span></div>
+        <a href="index.html" class="cart-btn">← العودة للمتجر</a>
+    </header>
+
+    <section class="cart-page">
+        <h2 class="section-title">سلة المشتريات والخدمات</h2>
+        
+        <div class="cart-container">
+            <div id="cart-items-list" class="cart-items"></div>
+
+            <div class="cart-summary" id="cart-summary-box">
+                <h3>ملخص الفاتورة</h3>
+                <div class="summary-row">
+                    <span>عدد العناصر:</span>
+                    <span id="summary-count">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>التوصيل / التنفيذ:</span>
+                    <span class="free-shipping">فوري / مجاني</span>
+                </div>
+                <hr class="summary-divider">
+                <div class="summary-row total-row">
+                    <span>الإجمالي الكلي:</span>
+                    <span id="summary-total">0 ج.م</span>
+                </div>
+
+                <hr class="summary-divider">
+
+                <form id="checkout-form" class="checkout-form" onsubmit="checkout(event)">
+                    <h4>بيانات العميل لتأكيد الطلب</h4>
+                    
+                    <div class="form-group">
+                        <label for="customer-name">الاسم بالكامل *</label>
+                        <input type="text" id="customer-name" placeholder="أدخل اسمك بالكامل" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-phone">رقم الموبايل للتواصل *</label>
+                        <input type="tel" id="customer-phone" placeholder="مثال: 01012345678" pattern="[0-9]{11}" title="يرجى إدخال رقم موبايل صحيح مكون من 11 رقم" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customer-address">العنوان (للموبايلات والخطوط) *</label>
+                        <textarea id="customer-address" rows="2" placeholder="المدينة، الشارع، علامة مميزة (أو اكتب: شحن أونلاين)" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width">تأكيد وإرسال الفاتورة واتساب</button>
+                </form>
+
+                <button type="button" class="btn-clear" onclick="clearCart()">إفراغ السلة</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-logo">نور <span>فون</span></div>
+        <p>📍 العنوان: مركز البياضية، أمام مستشفى إيزيس - نور فون</p>
+        <p class="copyright">جميع الحقوق محفوظة &copy; 2026 - محلات نور فون</p>
+    </footer>
+
+    <script>
+        function renderCart() {
+            let cart = JSON.parse(localStorage.getItem('noor_phone_cart')) || [];
+            const listContainer = document.getElementById('cart-items-list');
+            const summaryBox = document.getElementById('cart-summary-box');
+
+            if (cart.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <h3>السلة فارغة حالياً!</h3>
+                        <p>تصفح أحدث الموبايلات، الإكسسوارات، وخدمات الشحن والخطوط في نور فون.</p>
+                        <a href="index.html" class="btn-primary">العودة للتسوق</a>
+                    </div>
+                `;
+                summaryBox.style.display = 'none';
+                return;
+            }
+
+            summaryBox.style.display = 'block';
+            listContainer.innerHTML = '';
+            let totalPrice = 0;
+            let totalCount = 0;
+
+            cart.forEach((item, index) => {
+                totalPrice += item.price * item.quantity;
+                totalCount += item.quantity;
+
+                const idBadge = item.idStatus 
+                    ? `<p class="item-id-note">🪪 ${item.idStatus}</p>` 
+                    : "";
+
+                listContainer.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="item-details">
+                            <h3>${item.name}</h3>
+                            ${idBadge}
+                            <p class="item-price">${item.price.toLocaleString()} ج.م</p>
+                        </div>
+                        <div class="quantity-controls">
+                            <button onclick="changeQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity(${index}, 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${index})" title="حذف">✕</button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('summary-count').innerText = totalCount;
+            document.getElementById('summary-total').innerText = totalPrice.toLocaleString() + ' ج.م';
+        }
+
+        function changeQuantity(index, delta) {
+            let cart = JSON.parse(localStorage.getItem('noor_phone_cart')) || [];
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('noor_phone_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('noor_phone_cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('noor_phone_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function clearCart() {
+            localStorage.removeItem('noor_phone_cart');
+            renderCart();
+        }
+
+        function checkout(event) {
+            event.preventDefault();
+
+            const myPhoneNumber = "201111357840";
+
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            const total = document.getElementById('summary-total').innerText;
+            const cart = JSON.parse(localStorage.getItem('noor_phone_cart')) || [];
+
+            let invoiceDetails = "";
+            let hasLineOrder = false;
+
+            cart.forEach((item, index) => {
+                invoiceDetails += `${index + 1}- ${item.name} (الكمية: ${item.quantity}) = ${(item.price * item.quantity).toLocaleString()} ج.م\n`;
+                if (item.idStatus) {
+                    hasLineOrder = true;
+                    invoiceDetails += `   🪪 ${item.idStatus}\n`;
+                }
+            });
+
+            const idReminder = hasLineOrder 
+                ? `\n⚠️ *تنبيه:* يوجد حجز خط يتطلب إرفاق صورتي البطاقة (وش وضهر) في الشات.` 
+                : "";
+
+            const whatsappMessage = 
+                `*فاتورة طلب جديد - نور فون* 📱\n` +
+                `📍 الفرع: مركز البياضية، أمام مستشفى إيزيس\n` +
+                `--------------------------------\n` +
+                `*بيانات العميل:*\n` +
+                `👤 الاسم: ${name}\n` +
+                `📞 الموبايل: ${phone}\n` +
+                `📍 العنوان: ${address}\n` +
+                `--------------------------------\n` +
+                `*تفاصيل الفاتورة:*\n` +
+                `${invoiceDetails}` +
+                `${idReminder}\n` +
+                `--------------------------------\n` +
+                `💰 *الإجمالي المطلوب: ${total}*`;
+
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappURL = `https://wa.me/${myPhoneNumber}?text=${encodedMessage}`;
+
+            clearCart();
+            window.open(whatsappURL, '_blank');
+            window.location.href = 'index.html';
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>>

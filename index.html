@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور فون | عالم الموبايلات والاتصالات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <header class="navbar">
+        <div class="logo">نور <span>فون</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#mobiles">الموبايلات</a></li>
+                <li><a href="#accessories">الإكسسوارات</a></li>
+                <li><a href="#lines">شراء الخطوط</a></li>
+                <li><a href="#recharge">شحن وفواتير</a></li>
+            </ul>
+        </nav>
+        <a href="cart.html" class="cart-btn">
+            سلة المشتريات (<span id="cart-count">0</span>)
+        </a>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="tagline">وجهتك الأولى للتكنولوجيا والاتصالات</span>
+            <h1>أحدث الهواتف الذكية، الإكسسوارات الأصلية، وخدمات الشبكات في مكان واحد</h1>
+            <p>في <strong>نور فون</strong> نوفر لك أحدث إصدارات الهواتف بضمان الوكيل، خطوط فودافون واتصالات بأرقام مميزة، وشحن فوري لجميع الشبكات.</p>
+            <p class="store-address">📍 العنوان: مركز البياضية، أمام مستشفى إيزيس - نور فون</p>
+            <div class="hero-btns">
+                <a href="#mobiles" class="btn-primary">تصفح الموبايلات</a>
+                <a href="#recharge" class="btn-outline">شحن رصيد وفواتير</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. قسم بيع الموبايلات -->
+    <section id="mobiles" class="section">
+        <h2 class="section-title">أحدث الموبايلات</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="img/_iPhone 16 Pro Max – The Future in Your Hands 🚀📱_.jfif" alt="iPhone 15 Pro Max">
+                    <span class="badge">الأكثر طلباً</span>
+                </div>
+                <div class="product-info">
+                    <h3>iPhone 16 Pro Max</h3>
+                    <p class="specs">256GB | تيتانيوم طبيعي | ضمان دولي</p>
+                    <p class="price">64,500 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('iPhone 15 Pro Max (256GB)', 64500, 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=600&q=80" alt="Samsung S24 Ultra">
+                    <span class="badge">جديد</span>
+                </div>
+                <div class="product-info">
+                    <h3>Samsung Galaxy S24 Ultra</h3>
+                    <p class="specs">512GB | 12GB RAM | قلم S-Pen</p>
+                    <p class="price">58,000 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('Samsung Galaxy S24 Ultra', 58000, 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80" alt="Xiaomi Redmi Note 13 Pro">
+                </div>
+                <div class="product-info">
+                    <h3>Xiaomi Redmi Note 13 Pro</h3>
+                    <p class="specs">256GB | كاميرا 200MP | شحن 67W</p>
+                    <p class="price">14,200 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('Xiaomi Redmi Note 13 Pro', 14200, 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80" alt="OPPO Reno 11 5G">
+                    <span class="badge">عرض خاص</span>
+                </div>
+                <div class="product-info">
+                    <h3>OPPO Reno 11 5G</h3>
+                    <p class="specs">256GB | 12GB RAM | شاشة منحنية</p>
+                    <p class="price">18,900 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('OPPO Reno 11 5G', 18900, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. قسم إكسسوارات الموبايلات -->
+    <section id="accessories" class="section bg-alt">
+        <h2 class="section-title">إكسسوارات الموبايلات الأصلية</h2>
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=600&q=80" alt="سماعة ايربودز برو">
+                </div>
+                <div class="product-info">
+                    <h3>سماعة AirPods Pro (الجيل الثاني)</h3>
+                    <p class="specs">عزل ضوضاء نشط | شحن لاسلكي</p>
+                    <p class="price">1,450 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('سماعة AirPods Pro', 1450, 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" alt="شاحن سريع Anker">
+                    <span class="badge">أصلي 100%</span>
+                </div>
+                <div class="product-info">
+                    <h3>رأس شاحن Anker سريع 30W</h3>
+                    <p class="specs">منفذ Type-C PD | حماية من الحرارة</p>
+                    <p class="price">650 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('شاحن Anker سريع 30W', 650, 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80" alt="باور بانك 20000">
+                </div>
+                <div class="product-info">
+                    <h3>باور بانك 20,000 مللي أمبير</h3>
+                    <p class="specs">شحن فائق السرعة | شاشة رقمية</p>
+                    <p class="price">1,150 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('باور بانك 20,000mAh', 1150, 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=600&q=80" alt="جراب حماية واسكرينة">
+                </div>
+                <div class="product-info">
+                    <h3>باكدج حماية (جراب MagSafe + اسكرينة)</h3>
+                    <p class="specs">مقاوم للصدمات | متوفر لجميع الموديلات</p>
+                    <p class="price">280 ج.م</p>
+                    <button class="btn-add" onclick="addToCart('باكدج حماية جراب + اسكرينة', 280, 'https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=600&q=80')">أضف إلى السلة</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. قسم شراء الخطوط (فودافون واتصالات) -->
+    <section id="lines" class="section">
+        <h2 class="section-title">شراء الخطوط الجديدة (فودافون & اتصالات)</h2>
+        <div class="lines-grid">
+            
+            <!-- خط فودافون -->
+            <div class="telecom-card vodafone-card">
+                <div class="telecom-header">
+                    <span class="network-badge vf">Vodafone فودافون</span>
+                    <h3>خط فودافون جديد</h3>
+                </div>
+                <p>استمتع بأقوى تغطية وباقات فليكس وإنترنت بلا حدود. ارفع صورة البطاقة وش وضهر لتسجيل الخط.</p>
+                <div class="line-options">
+                    <label>اختر نظام الخط:</label>
+                    <select id="vf-plan">
+                        <option value="خط فودافون كارت (150 ج.م)">خط كارت عادي - 150 ج.م</option>
+                        <option value="خط فودافون فليكس 70 (200 ج.م)">خط باقة فليكس 70 - 200 ج.م</option>
+                        <option value="خط فودافون رقم مميز (350 ج.م)">خط برقم مميز - 350 ج.م</option>
+                    </select>
+                </div>
+
+                <div class="id-upload-box">
+                    <div class="id-field">
+                        <label for="vf-id-front">صورة البطاقة (وش) *</label>
+                        <input type="file" id="vf-id-front" accept="image/*" onchange="previewIdImage('vf', 'front')">
+                        <img id="vf-front-preview" class="id-preview" alt="معاينة وش البطاقة">
+                    </div>
+                    <div class="id-field">
+                        <label for="vf-id-back">صورة البطاقة (ضهر) *</label>
+                        <input type="file" id="vf-id-back" accept="image/*" onchange="previewIdImage('vf', 'back')">
+                        <img id="vf-back-preview" class="id-preview" alt="معاينة ضهر البطاقة">
+                    </div>
+                </div>
+
+                <button class="btn-vf" onclick="orderLine('vf')">احجز خط فودافون الآن</button>
+            </div>
+
+            <!-- خط اتصالات -->
+            <div class="telecom-card etisalat-card">
+                <div class="telecom-header">
+                    <span class="network-badge et">e& اتصالات</span>
+                    <h3>خط اتصالات جديد</h3>
+                </div>
+                <p>باقات حكاية وإميرالد بأعلى سرعة إنترنت في مصر. ارفع صورة البطاقة وش وضهر لتسجيل الخط.</p>
+                <div class="line-options">
+                    <label>اختر نظام الخط:</label>
+                    <select id="et-plan">
+                        <option value="خط اتصالات كارت (140 ج.م)">خط كارت عادي - 140 ج.م</option>
+                        <option value="خط اتصالات حكاية 65 (190 ج.م)">خط باقة حكاية 65 - 190 ج.م</option>
+                        <option value="خط اتصالات رقم مميز (320 ج.م)">خط برقم مميز - 320 ج.م</option>
+                    </select>
+                </div>
+
+                <div class="id-upload-box">
+                    <div class="id-field">
+                        <label for="et-id-front">صورة البطاقة (وش) *</label>
+                        <input type="file" id="et-id-front" accept="image/*" onchange="previewIdImage('et', 'front')">
+                        <img id="et-front-preview" class="id-preview" alt="معاينة وش البطاقة">
+                    </div>
+                    <div class="id-field">
+                        <label for="et-id-back">صورة البطاقة (ضهر) *</label>
+                        <input type="file" id="et-id-back" accept="image/*" onchange="previewIdImage('et', 'back')">
+                        <img id="et-back-preview" class="id-preview" alt="معاينة ضهر البطاقة">
+                    </div>
+                </div>
+
+                <button class="btn-et" onclick="orderLine('et')">احجز خط اتصالات الآن</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. قسم شحن الرصيد ودفع الفواتير -->
+    <section id="recharge" class="section bg-alt">
+        <h2 class="section-title">مركز الشحن السريع ودفع الفواتير</h2>
+        <div class="recharge-container">
+            <form class="recharge-form" onsubmit="addRechargeToCart(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اختر الشبكة / الخدمة</label>
+                        <select id="recharge-network" required>
+                            <option value="فودافون">فودافون (Vodafone)</option>
+                            <option value="اتصالات">اتصالات (e&)</option>
+                            <option value="أورانج">أورانج (Orange)</option>
+                            <option value="وي">وي (WE)</option>
+                            <option value="فاتورة إنترنت أرضي">فاتورة إنترنت أرضي (ADSL)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوع العملية</label>
+                        <select id="recharge-type" required>
+                            <option value="شحن رصيد على الهواء">شحن رصيد صافي على الهواء</option>
+                            <option value="تجديد باقة">تجديد باقة مكالمات / إنترنت</option>
+                            <option value="دفع فاتورة شهرية">دفع فاتورة شهرية</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>رقم الموبايل أو الأرضي *</label>
+                        <input type="tel" id="recharge-number" placeholder="أدخل الرقم المراد شحنه (مثال: 010...)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>المبلغ بالجنيه المصري *</label>
+                        <input type="number" id="recharge-amount" min="10" max="5000" step="1" placeholder="مثال: 100" oninput="updateRechargeCalc()" required>
+                    </div>
+                </div>
+
+                <div class="recharge-summary-box">
+                    <div class="summary-row">
+                        <span>المبلغ بالجنيه المصري:</span>
+                        <span id="calc-base-amount">0 ج.م</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>الرسوم:</span>
+                        <span id="calc-fees">0 ج.م</span>
+                    </div>
+                    <hr class="summary-divider">
+                    <div class="summary-row total-row">
+                        <span>الإجمالي المطلوب:</span>
+                        <span id="calc-total-amount">0 ج.م</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">إضافة عملية الشحن إلى السلة</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="footer">
+        <div class="footer-logo">نور <span>فون</span></div>
+        <p>📍 العنوان: مركز البياضية، أمام مستشفى إيزيس - نور فون</p>
+        <p>جميع أنواع الموبايلات - الإكسسوارات - خطوط فودافون واتصالات - شحن وفواتير</p>
+        <p class="copyright">جميع الحقوق محفوظة &copy; 2026 - محلات نور فون</p>
+    </footer>
+
+    <!-- إشعار منبثق -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        updateCartCount();
+
+        function calculateFees(amount) {
+            if (!amount || amount <= 0) return 0;
+            if (amount <= 100) return 5;
+            return Math.ceil(amount * 0.05);
+        }
+
+        function updateRechargeCalc() {
+            const amount = parseFloat(document.getElementById('recharge-amount').value) || 0;
+            const fees = calculateFees(amount);
+            const total = amount + fees;
+
+            document.getElementById('calc-base-amount').innerText = `${amount.toLocaleString()} ج.م`;
+            document.getElementById('calc-fees').innerText = `${fees.toLocaleString()} ج.م`;
+            document.getElementById('calc-total-amount').innerText = `${total.toLocaleString()} ج.م`;
+        }
+
+        function previewIdImage(network, side) {
+            const input = document.getElementById(`${network}-id-${side}`);
+            const preview = document.getElementById(`${network}-${side}-preview`);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.classList.add('active');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function addToCart(name, price, image, idStatus = "") {
+            let cart = JSON.parse(localStorage.getItem('noor_phone_cart')) || [];
+            let existingItem = cart.find(item => item.name === name && item.idStatus === idStatus);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, image: image, quantity: 1, idStatus: idStatus });
+            }
+
+            localStorage.setItem('noor_phone_cart', JSON.stringify(cart));
+            updateCartCount();
+            showToast(`✓ تمت إضافة "${name}" إلى السلة`);
+        }
+
+        function orderLine(network) {
+            const frontInput = document.getElementById(`${network}-id-front`);
+            const backInput = document.getElementById(`${network}-id-back`);
+
+            if (!frontInput.files || !frontInput.files[0] || !backInput.files || !backInput.files[0]) {
+                alert("من فضلك ارفع صورة البطاقة (وش وضهر) أولاً قبل حجز الخط.");
+                return;
+            }
+
+            let selectEl = document.getElementById(network === 'vf' ? 'vf-plan' : 'et-plan');
+            let fullText = selectEl.value;
+            let priceMatch = fullText.match(/\((\d+)/);
+            let price = priceMatch ? parseInt(priceMatch[1]) : 150;
+            let img = network === 'vf' 
+                ? 'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=400&q=80'
+                : 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=400&q=80';
+
+            const idNote = `البطاقة جاهزة: وش (${frontInput.files[0].name}) + ضهر (${backInput.files[0].name})`;
+            addToCart(fullText, price, img, idNote);
+
+            frontInput.value = "";
+            backInput.value = "";
+            document.getElementById(`${network}-front-preview`).classList.remove('active');
+            document.getElementById(`${network}-back-preview`).classList.remove('active');
+        }
+
+        function addRechargeToCart(event) {
+            event.preventDefault();
+            const network = document.getElementById('recharge-network').value;
+            const type = document.getElementById('recharge-type').value;
+            const number = document.getElementById('recharge-number').value.trim();
+            const amount = parseFloat(document.getElementById('recharge-amount').value);
+            const fees = calculateFees(amount);
+            const totalPrice = amount + fees;
+
+            const serviceTitle = `${type} - ${network} (${number}) | مبلغ: ${amount} ج.م + رسوم: ${fees} ج.م`;
+            const img = 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80';
+
+            addToCart(serviceTitle, totalPrice, img);
+            event.target.reset();
+            updateRechargeCalc();
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('noor_phone_cart')) || [];
+            let totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = totalItems;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
